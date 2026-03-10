@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Violation History</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<h2>Violation History</h2>
+
+<table class="table table-bordered table-striped">
+
+<tr>
+<th>Vehicle</th>
+<th>Violation</th>
+<th>Location</th>
+<th>Date</th>
+<th>Fine</th>
+<th>Status</th>
+<th>QR</th>
+<th>Action</th>
+</tr>
+
+{% for r in records %}
+
+<tr>
+
+<td>{{r.vehicle}}</td>
+<td>{{r.violation}}</td>
+<td>{{r.location}}</td>
+<td>{{r.date}}</td>
+<td>{{r.fine}}</td>
+
+<td>
+{% if r.status == "Paid" %}
+<span class="badge bg-success">Paid</span>
+{% else %}
+<span class="badge bg-danger">Unpaid</span>
+{% endif %}
+</td>
+
+<td>
+<a href="/status/{{r.id}}">
+<img src="/static/qr_{{r.id}}.png" width="80">
+</a>
+</td>
+
+<td>
+
+<a href="/edit/{{r.id}}" class="btn btn-primary btn-sm">Edit</a>
+
+<a href="/delete/{{r.id}}" class="btn btn-danger btn-sm">Delete</a>
+
+<a href="/pay/{{r.id}}" class="btn btn-warning btn-sm">Mark Paid</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>
